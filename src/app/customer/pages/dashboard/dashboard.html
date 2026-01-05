@@ -1,0 +1,59 @@
+<div class="dashboard-container">
+
+    <h3>Welcome, {{ customerName }}</h3>
+    <p class="text-muted">Here is your account overview</p>
+  
+    <!-- Account Summary -->
+    <div class="card mb-4">
+      <div class="card-header bg-success text-white">
+        Account Summary
+      </div>
+      <div class="card-body">
+        <p><strong>Account Number:</strong> {{ accounts[0].accountNumber }}</p>
+        <p><strong>Account Type:</strong> {{ accounts[0].accountType }}</p>
+        <p><strong>Balance:</strong> ₹{{ accounts[0].balance }}</p>
+      </div>
+    </div>
+  
+    <!-- Quick Actions -->
+    <div class="card mb-4">
+      <div class="card-header bg-dark text-white">
+        Quick Actions
+      </div>
+      <div class="card-body">
+        <span class="badge bg-primary me-2">Make Payment</span>
+        <span class="badge bg-warning text-dark me-2">Transfer Money</span>
+        <span class="badge bg-info text-dark">Apply for Card</span>
+      </div>
+    </div>
+  
+    <!-- Recent Transactions -->
+    <div class="card">
+      <div class="card-header bg-secondary text-white">
+        Recent Transactions
+      </div>
+      <div class="card-body p-0">
+        <table class="table table-striped mb-0">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Description</th>
+              <th>Amount</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tx of transactions">
+              <td>{{ tx.date }}</td>
+              <td>{{ tx.description }}</td>
+              <td [class.text-danger]="tx.amount < 0"
+                  [class.text-success]="tx.amount > 0">
+                ₹{{ tx.amount }}
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  
+  </div>
+  

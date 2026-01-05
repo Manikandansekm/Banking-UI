@@ -1,0 +1,133 @@
+<div class="container mt-4">
+
+  <h3 class="mb-4">Money Transfer</h3>
+
+  <!-- Transfer Form -->
+  <form
+    #transferForm="ngForm"
+    (ngSubmit)="submitTransfer(transferForm)"
+    class="mb-5">
+
+    <!-- From Account -->
+    <div class="mb-3">
+      <label class="form-label">From Account</label>
+      <select
+        class="form-control"
+        name="fromAccountId"
+        [(ngModel)]="transfer.fromAccountId"
+        #fromAccountId="ngModel"
+        required>
+        <option value="">Select Account</option>
+        <option *ngFor="let acc of accounts" [value]="acc.id">
+          {{ acc.accountType }} - ₹{{ acc.balance }}
+        </option>
+      </select>
+
+      <small class="text-danger"
+             *ngIf="fromAccountId.invalid && transferForm.submitted">
+        From Account is required
+      </small>
+    </div>
+
+    <!-- To Account Number -->
+    <div class="mb-3">
+      <label class="form-label">To Account Number</label>
+      <input
+        type="text"
+        class="form-control"
+        name="toAccountNumber"
+        [(ngModel)]="transfer.toAccountNumber"
+        #toAccountNumber="ngModel"
+        required>
+
+      <small class="text-danger"
+             *ngIf="toAccountNumber.invalid && transferForm.submitted">
+        To Account Number is required
+      </small>
+    </div>
+
+    <!-- Amount -->
+    <div class="mb-3">
+      <label class="form-label">Amount</label>
+      <input
+        type="number"
+        class="form-control"
+        name="amount"
+        [(ngModel)]="transfer.amount"
+        #amount="ngModel"
+        required
+        min="1">
+
+      <small class="text-danger"
+             *ngIf="amount.invalid && transferForm.submitted">
+        Enter a valid amount
+      </small>
+    </div>
+
+    <!-- Description -->
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input
+        type="text"
+        class="form-control"
+        name="description"
+        [(ngModel)]="transfer.description"
+        #description="ngModel"
+        required>
+
+      <small class="text-danger"
+             *ngIf="description.invalid && transferForm.submitted">
+        Description is required
+      </small>
+    </div>
+
+    <button
+      type="submit"
+      class="btn btn-primary"
+      [disabled]="transferForm.invalid">
+      Transfer Money
+    </button>
+
+  </form>
+
+  <!-- Recent Transfers -->
+  <h4 class="mb-3">Recent Transfers</h4>
+
+  <div class="table-responsive">
+    <table class="table table-bordered table-striped">
+      <thead class="table-dark">
+        <tr>
+          <th>Date</th>
+          <th>From Account</th>
+          <th>To Account</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let t of recentTransfers">
+          <td>{{ t.date }}</td>
+          <td>{{ t.fromAccountId }}</td>
+          <td>{{ t.toAccountNumber }}</td>
+          <td>₹{{ t.amount }}</td>
+          <td>
+            <span class="badge bg-success" *ngIf="t.status === 'SUCCESS'">
+              SUCCESS
+            </span>
+            <span class="badge bg-warning text-dark" *ngIf="t.status === 'PENDING'">
+              PENDING
+            </span>
+          </td>
+        </tr>
+
+        <tr *ngIf="recentTransfers.length === 0">
+          <td colspan="5" class="text-center text-muted">
+            No transfers found
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+</div>

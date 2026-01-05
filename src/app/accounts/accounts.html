@@ -1,0 +1,59 @@
+<div class="container mt-4">
+
+    <h3 class="mb-4">Accounts</h3>
+  
+    <table class="table table-bordered table-hover shadow-sm">
+      <thead class="table-dark">
+        <tr>
+          <th>ID</th>
+          <th>Account Number</th>
+          <th>Customer ID</th>
+          <th>Balance</th>
+          <th>Status</th>
+          <th width="260">Actions</th>
+        </tr>
+      </thead>
+  
+      <tbody>
+        <tr *ngFor="let account of accounts">
+          <td>{{ account.id }}</td>
+          <td>{{ account.accountNumber }}</td>
+          <td>{{ account.customerId }}</td>
+          <td>₹ {{ account.balance | number }}</td>
+          <td>
+            <span
+              class="badge"
+              [ngClass]="{
+                'bg-success': account.status === 'ACTIVE',
+                'bg-secondary': account.status === 'INACTIVE',
+                'bg-danger': account.status === 'BLOCKED'
+              }">
+              {{ account.status }}
+            </span>
+          </td>
+  
+          <td>
+            <button
+              class="btn btn-sm btn-success me-1"
+              (click)="changeStatus(account, 'ACTIVE')">
+              Activate
+            </button>
+  
+            <button
+              class="btn btn-sm btn-warning me-1"
+              (click)="changeStatus(account, 'INACTIVE')">
+              Inactivate
+            </button>
+  
+            <button
+              class="btn btn-sm btn-danger"
+              (click)="changeStatus(account, 'BLOCKED')">
+              Block
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  
+  </div>
+  

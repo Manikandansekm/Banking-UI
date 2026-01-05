@@ -1,0 +1,62 @@
+
+
+/* Whole page */
+.customer-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Navbar */
+.navbar {
+  background-color: #0b4f3c !important; /* dark green */
+}
+
+/* Sidebar + content wrapper */
+.page-body {
+  flex: 1;
+  display: flex;
+  overflow: hidden;
+}
+
+.sidebar {
+  width: 220px;
+  min-height: 100vh;
+  background-color: #0f3d2e; /* dark green */
+  color: #fff;
+  padding-top: 10px;
+}
+
+.sidebar .nav-link {
+  color: #e6f2ee;
+  padding: 10px 20px;
+  font-size: 15px;
+}
+
+.sidebar .nav-link:hover,
+.sidebar .nav-link.active {
+  background-color: #145c43;
+  color: #ffffff;
+}
+
+/* Main content */
+.content {
+  flex: 1;
+  background-color: #f4f6f5;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+/* Footer */
+.footer {
+  background-color: #0b4f3c;
+  color: #dcdcdc;
+  font-size: 13px;
+}
+
+/* Brand */
+.brand-tcs {
+  color: #f5c542;
+  font-weight: bold;
+}

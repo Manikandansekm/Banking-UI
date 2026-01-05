@@ -1,0 +1,75 @@
+<div class="customer-wrapper">
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-dark bg-primary px-3">
+    <span class="navbar-brand">
+      <span class="brand-tcs">tcs</span>Banks
+    </span>
+
+    <button class="btn btn-outline-light btn-sm" (click)="logout()">
+      Logout
+    </button>
+  </nav>
+
+  <div class="page-body">
+
+
+    <!-- Sidebar -->
+    <aside class="sidebar bg-light">
+      <div class="sidebar">
+        <h5 class="text-center mt-3 mb-4">Customer Menu</h5>
+      
+        <ul class="nav flex-column">
+          <li class="nav-item">
+            <a routerLink="/customer/dashboard" routerLinkActive="active" class="nav-link">
+              Dashboard
+            </a>
+          </li>
+      
+          <li class="nav-item">
+            <a routerLink="/customer/accounts" routerLinkActive="active" class="nav-link">
+              My Accounts
+            </a>
+          </li>
+      
+          <li class="nav-item">
+            <a routerLink="/customer/transactions" routerLinkActive="active" class="nav-link">
+              Transactions
+            </a>
+          </li>
+      
+          <li class="nav-item">
+            <a routerLink="/customer/payments" routerLinkActive="active" class="nav-link">
+              Payments
+            </a>
+          </li>
+      
+          <li class="nav-item">
+            <a routerLink="/customer/transfers" routerLinkActive="active" class="nav-link">
+              Transfers
+            </a>
+          </li>
+      
+          <li class="nav-item">
+            <a routerLink="/customer/cards" routerLinkActive="active" class="nav-link">
+              Cards
+            </a>
+          </li>
+        </ul>
+      </div>
+      
+    </aside>
+
+    <!-- Main Content -->
+    <main class="content p-4">
+      <router-outlet></router-outlet>
+    </main>
+
+  </div>
+
+  <!-- Footer -->
+  <footer class="footer text-center py-2">
+    © tcsBanks — Secure Banking You Can Trust
+  </footer>
+
+</div>

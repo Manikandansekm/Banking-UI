@@ -1,0 +1,11 @@
+.page-container {
+    padding: 20px;
+  }
+  
+  .info-box {
+    margin-top: 20px;
+    padding: 15px;
+    background-color: #f5f8fa;
+    border-left: 4px solid #dc3545;
+  }
+  

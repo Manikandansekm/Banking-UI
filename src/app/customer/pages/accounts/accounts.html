@@ -1,0 +1,26 @@
+<div class="container mt-4">
+  <h3>My Accounts</h3>
+
+  <div *ngIf="loading">Loading accounts...</div>
+
+  <table class="table table-bordered mt-3" *ngIf="!loading && accounts.length">
+    <thead class="table-dark">
+      <tr>
+        <th>Account ID</th>
+        <th>Type</th>
+        <th>Balance</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let acc of accounts">
+        <td>{{ acc.id }}</td>
+        <td>{{ acc.accountType }}</td>
+        <td>₹ {{ acc.balance }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !accounts.length" class="text-muted">
+    No accounts found.
+  </div>
+</div>

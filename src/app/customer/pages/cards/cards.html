@@ -1,0 +1,105 @@
+<div class="container mt-4">
+
+    <h3 class="mb-4">Card Services</h3>
+  
+    <!-- Apply Card Form -->
+    <form #cardForm="ngForm" (ngSubmit)="applyCard(cardForm)" class="mb-5">
+  
+      <!-- Account ID -->
+      <div class="mb-3">
+        <label class="form-label">Account ID</label>
+        <input
+          type="text"
+          class="form-control"
+          name="accountId"
+          [(ngModel)]="card.accountId"
+          #accountId="ngModel"
+          required>
+  
+        <small class="text-danger" *ngIf="accountId.invalid && cardForm.submitted">
+          Account ID is required
+        </small>
+      </div>
+  
+      <!-- Card Type -->
+      <div class="mb-3">
+        <label class="form-label">Card Type</label>
+        <select
+          class="form-select"
+          name="cardType"
+          [(ngModel)]="card.cardType"
+          #cardType="ngModel"
+          required>
+  
+          <option value="">Select Card Type</option>
+          <option value="DEBIT">Debit Card</option>
+          <option value="CREDIT">Credit Card</option>
+        </select>
+  
+        <small class="text-danger" *ngIf="cardType.invalid && cardForm.submitted">
+          Card type is required
+        </small>
+      </div>
+  
+      <!-- Reason -->
+      <div class="mb-3">
+        <label class="form-label">Reason</label>
+        <input
+          type="text"
+          class="form-control"
+          name="reason"
+          [(ngModel)]="card.reason"
+          #reason="ngModel"
+          required>
+  
+        <small class="text-danger" *ngIf="reason.invalid && cardForm.submitted">
+          Reason is required
+        </small>
+      </div>
+  
+      <button
+        type="submit"
+        class="btn btn-primary"
+        [disabled]="cardForm.invalid">
+        Apply Card
+      </button>
+  
+    </form>
+  
+    <!-- Applied Cards -->
+    <h4 class="mb-3">My Cards</h4>
+  
+    <div class="table-responsive">
+      <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+          <tr>
+            <th>Account ID</th>
+            <th>Card Type</th>
+            <th>Status</th>
+            <th>Applied Date</th>
+          </tr>
+        </thead>
+  
+        <tbody>
+          <tr *ngFor="let c of myCards">
+            <td>{{ c.accountId }}</td>
+            <td>{{ c.cardType }}</td>
+            <td>
+              <span class="badge bg-warning text-dark" *ngIf="c.status === 'PENDING'">PENDING</span>
+              <span class="badge bg-success" *ngIf="c.status === 'APPROVED'">APPROVED</span>
+              <span class="badge bg-danger" *ngIf="c.status === 'REJECTED'">REJECTED</span>
+            </td>
+            <td>{{ c.appliedDate }}</td>
+          </tr>
+  
+          <tr *ngIf="myCards.length === 0">
+            <td colspan="4" class="text-center text-muted">
+              No cards applied yet
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  
+  </div>
+  

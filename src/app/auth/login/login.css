@@ -1,0 +1,37 @@
+.login-page-bg {
+    min-height: 100vh;
+    width: 100vw;
+  
+    background-image: url("../../../assets/images/login-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+  
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+  }
+  
+  /* dark transparent overlay */
+  .login-page-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.5); /* transparency level */
+    z-index: 0;
+  }
+  
+  /* ensure login card is above overlay */
+  .login-page-bg > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .brand-tcs {
+    color: #d4af37;
+    font-weight: 700;
+    text-shadow: 0 0 6px rgba(212, 175, 55, 0.4);
+  }
+  
+  

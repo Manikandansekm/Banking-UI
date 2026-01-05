@@ -1,0 +1,25 @@
+<nav class="navbar">
+    <span class="brand">tcsBanks</span>
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </nav>
+  
+  <div class="layout-body">
+    <aside class="sidebar">
+      <a routerLink="/dashboard">Dashboard</a>
+      <a routerLink="/customers">Customers</a>
+      <a routerLink="/accounts">Accounts</a>
+      <a routerLink="/transactions">Transactions</a>
+      <a routerLink="/payments">Payments</a>
+      <a routerLink="/transfers">Transfers</a>
+      <a routerLink="/cards">Cards</a>
+    </aside>
+  
+    <main class="content">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+  
+  <footer class="footer">
+    © 2025 tcsBanks — Trust | Secure Banking
+  </footer>
+  

@@ -1,0 +1,21 @@
+.role-container {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #0f5132;
+  }
+  
+  .role-card {
+    background: white;
+    padding: 40px;
+    border-radius: 8px;
+    width: 350px;
+    text-align: center;
+  }
+  
+  .brand {
+    color: #f5c542;
+    font-weight: bold;
+  }
+  

@@ -1,0 +1,79 @@
+<div class="container mt-4">
+
+  <h3 class="mb-4">Make a Payment</h3>
+
+  <form #paymentForm="ngForm" (ngSubmit)="submitPayment(paymentForm)">
+
+    <div class="mb-3">
+      <label class="form-label">Account ID</label>
+      <input
+        type="number"
+        class="form-control"
+        name="accountId"
+        [(ngModel)]="payment.accountId"
+        required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Amount</label>
+      <input
+        type="number"
+        class="form-control"
+        name="amount"
+        [(ngModel)]="payment.amount"
+        required>
+    </div>
+
+    <div class="mb-3">
+      <label class="form-label">Description</label>
+      <input
+        type="text"
+        class="form-control"
+        name="description"
+        [(ngModel)]="payment.description"
+        required>
+    </div>
+
+    <button
+      class="btn btn-success"
+      type="submit"
+      [disabled]="paymentForm.invalid">
+      Submit Payment
+    </button>
+
+  </form>
+
+  <hr class="my-4">
+
+  <h4>Recent Payments</h4>
+
+  <table class="table table-bordered mt-3">
+    <thead class="table-light">
+      <tr>
+        <th>ID</th>
+        <th>Account</th>
+        <th>Amount</th>
+        <th>Description</th>
+        <th>Status</th>
+        <th>Date</th>
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let p of payments">
+        <td>{{ p.id }}</td>
+        <td>{{ p.accountId }}</td>
+        <td>{{ p.amount }}</td>
+        <td>{{ p.description }}</td>
+        <td>{{ p.status }}</td>
+        <td>{{ p.date }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="alert alert-success" *ngIf="successMessage">
+    {{ successMessage }}
+  </div>
+  
+
+</div>

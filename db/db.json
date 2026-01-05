@@ -1,0 +1,148 @@
+{
+  "customers": [
+    {
+      "id": "1",
+      "name": "John Doe",
+      "username": "john",
+      "email": "john@tcsbanks.com"
+    }
+  ],
+  "accounts": [
+    {
+      "id": "101",
+      "customerId": 1,
+      "accountType": "Savings",
+      "balance": 25000
+    }
+  ],
+  "transactions": [
+    {
+      "id": "1",
+      "accountId": 101,
+      "type": "CREDIT",
+      "amount": 5000,
+      "date": "2025-01-10",
+      "description": "Salary"
+    },
+    {
+      "id": "2",
+      "accountId": 101,
+      "type": "DEBIT",
+      "amount": 1200,
+      "date": "2025-01-15",
+      "description": "Electricity Bill"
+    },
+    {
+      "id": "45fb",
+      "accountId": 101,
+      "type": "DEBIT",
+      "amount": 200,
+      "date": "2026-01-05",
+      "description": "Transfer: food"
+    },
+    {
+      "id": "b8a9",
+      "accountId": 101,
+      "type": "DEBIT",
+      "amount": 500,
+      "date": "2026-01-05",
+      "description": "Transfer: rental"
+    }
+  ],
+  "payments": [
+    {
+      "id": "1",
+      "customerId": 1,
+      "accountId": 101,
+      "amount": 500,
+      "description": "Electricity Bill",
+      "status": "SUCCESS",
+      "date": "2025-12-28"
+    },
+    {
+      "id": "2",
+      "customerId": 1,
+      "accountId": 101,
+      "amount": 1200,
+      "description": "Internet Bill",
+      "status": "SUCCESS",
+      "date": "2025-12-29"
+    },
+    {
+      "id": "b5b7",
+      "customerId": 1,
+      "accountId": 101,
+      "amount": 2000,
+      "description": "Phone bill",
+      "status": "SUCCESS",
+      "date": "2025-12-31"
+    },
+    {
+      "id": "90e1",
+      "customerId": 1,
+      "accountId": 101,
+      "amount": 300,
+      "description": "Food bill",
+      "status": "SUCCESS",
+      "date": "2025-12-31"
+    },
+    {
+      "id": "774c",
+      "customerId": 1,
+      "accountId": 123,
+      "amount": 10000,
+      "description": "Rent",
+      "status": "SUCCESS",
+      "date": "2026-01-05"
+    },
+    {
+      "id": "ec8c",
+      "customerId": 1,
+      "accountId": 101,
+      "amount": 300,
+      "description": "food",
+      "status": "SUCCESS",
+      "date": "2026-01-05"
+    }
+  ],
+  "cards": [
+    {
+      "id": "1",
+      "customerId": 1,
+      "cardType": "Debit",
+      "status": "ACTIVE"
+    }
+  ],
+  "transfers": [
+    {
+      "id": "t1",
+      "customerId": 1,
+      "fromAccountId": 101,
+      "toAccountNumber": "9876543210",
+      "amount": 2000,
+      "status": "SUCCESS",
+      "date": "2025-12-31",
+      "description": "Rent Transfer"
+    },
+    {
+      "id": "ba7a",
+      "customerId": 1,
+      "fromAccountId": 101,
+      "toAccountNumber": "54321021",
+      "amount": 200,
+      "status": "SUCCESS",
+      "description": "food",
+      "date": "2026-01-05"
+    },
+    {
+      "id": "104d",
+      "customerId": 1,
+      "fromAccountId": 101,
+      "toAccountNumber": "234567890",
+      "amount": 500,
+      "status": "SUCCESS",
+      "description": "rental",
+      "date": "2026-01-05"
+    }
+  ]
+}
